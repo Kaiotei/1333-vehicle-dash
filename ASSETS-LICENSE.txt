@@ -1,0 +1,11 @@
+Artwork and images
+==================
+
+The MIT License in LICENSE covers the code in this repository only.
+
+Images, photos, icons and other artwork in this repository (.png, .jpg, .jpeg,
+.gif, .webp and image-like .svg files) are Copyright (c) 2026 1333 SI.
+All rights reserved. They are included so the app works out of the box; replace
+them with your own before you publish your copy.
+
+Third-party parts keep their own licenses, listed in THIRD-PARTY.txt where present.

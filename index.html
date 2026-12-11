@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#2a2e2b">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Vehicle Dash</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bPDvsp4A84J+4dd+zb0L/ykbwZ29N9RDAL87GRN7/EY=' 'wasm-unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://unpkg.com https://api.open-meteo.com https://api.weather.gov https://vpic.nhtsa.dot.gov ipc: http://ipc.localhost; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Saira+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vehicle.css?v=1">
+<link rel="stylesheet" href="setup-kit.css?v=1">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="boot">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 20 20"><path d="M4 16l1-4 8.5-8.5 3 3L8 15zM11.5 5.5l3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10M9 9v5M11 9v5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5"/><path d="M10 1.5v4M10 14.5v4M1.5 10h4M14.5 10h4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 20 20"><path d="M3 3h7l7 7-7 7-7-7z"/><circle cx="7" cy="7" r="1.4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 20 20"><path d="M3 4.5c2.5-1 5-1 7 .5 2-1.5 4.5-1.5 7-.5v11c-2.5-1-5-1-7 .5-2-1.5-4.5-1.5-7-.5zM10 5v11"/></symbol>
+</svg>
+
+<!-- 3D world, full-bleed -->
+<div id="world"></div>
+<div id="labels"></div>
+<div id="reticles"></div>
+<svg id="leader" aria-hidden="true"><polyline points=""/><circle r="5"/></svg>
+<div id="loading"><b id="boot-name">Vehicle Dash</b><span>Bringing the dash online</span></div>
+
+<!-- HUD -->
+<div id="hud">
+
+  <header id="top">
+    <div class="plate pl" id="nameplate">
+      <b id="plate-name">Vehicle Dash</b>
+      <span id="plate-sub"></span>
+    </div>
+
+    <button class="pl link" id="conn" data-state="idle">
+      <i class="sig"><s></s><s></s><s></s><s></s></i>
+      <span><em>Link</em><b id="conn-txt">Connect OBD</b></span>
+    </button>
+
+    <div class="pl odo">
+      <span><em>Odo</em><b id="odo">--</b></span>
+      <span><em>Trip</em><b id="trip">0.0</b></span>
+    </div>
+
+    <div class="pl wx" id="wx">
+      <b class="wx-temp">--°</b>
+      <span class="wx-mid"><em class="wx-sky">Locating</em><b class="wx-road" data-level="ok">--</b></span>
+      <button class="wx-alert tape" hidden></button>
+    </div>
+
+    <div class="top-btns">
+      <button class="pl sq" id="btn-labels" aria-pressed="false" aria-label="Show all part labels" title="Part labels"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></button>
+      <button class="pl sq" id="btn-full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
+    </div>
+  </header>
+
+  <!-- left: drive cluster -->
+  <section id="drive" class="pl">
+    <div class="spd">
+      <svg class="ladder" viewBox="0 0 34 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="spd-read"><em>Speed</em><b id="spd">0</b><small>mph</small></div>
+    </div>
+    <div class="rpm">
+      <div class="rpm-head"><em>Engine</em><b id="rpm">0</b><small>rpm</small></div>
+      <div class="segs" id="rpm-segs"></div>
+    </div>
+    <div class="bars">
+      <div class="vbar" data-k="throttle"><em>Thr</em><div class="vsegs"></div><b>--</b></div>
+      <div class="vbar" data-k="load"><em>Load</em><div class="vsegs"></div><b>--</b></div>
+    </div>
+  </section>
+
+  <!-- right: system modules -->
+  <section id="mods">
+    <div class="mod pl" data-k="coolant"><em>Coolant</em><i class="notch"></i><b>--</b><small>°F</small><canvas></canvas></div>
+    <div class="mod pl" data-k="volts"><em>Battery</em><i class="notch"></i><b>--</b><small>V</small><canvas></canvas></div>
+    <div class="mod pl" data-k="trim"><em>Trim</em><i class="notch"></i><b>--</b><small>%</small><canvas></canvas></div>
+    <div class="mod pl" data-k="map"><em>Manifold</em><i class="notch"></i><b>--</b><small>kPa</small><canvas></canvas></div>
+    <div class="mod pl" data-k="timing"><em>Timing</em><i class="notch"></i><b>--</b><small>°</small><canvas></canvas></div>
+    <div class="mod pl" data-k="iat"><em>Intake</em><i class="notch"></i><b>--</b><small>°F</small><canvas></canvas></div>
+    <div class="mod pl" data-k="o2s1"><em>O2 sensor</em><i class="notch"></i><b>--</b><small>V</small><canvas></canvas></div>
+    <div class="mod pl wide" data-k="fuelsys"><em>Fuel sys</em><i class="notch"></i><b>--</b></div>
+  </section>
+
+  <!-- part callout card -->
+  <section id="card" class="pl" hidden>
+    <header><i class="chev"></i><span><em id="card-zone">Zone</em><b id="card-name">Part</b></span><button class="ib" id="card-x" aria-label="Close" title="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <div class="card-status" id="card-status"></div>
+    <dl>
+      <div><dt>Installed</dt><dd id="card-inst">--</dd></div>
+      <div><dt>Replace by</dt><dd id="card-due">--</dd></div>
+    </dl>
+    <label class="card-set" hidden>Replaced on<input type="month" id="card-set-inst"></label>
+    <div class="life20" id="card-life"></div>
+    <div class="lifecap" id="card-lifecap"></div>
+    <div class="pnplate" id="card-pn"></div>
+    <div class="card-log" id="card-log"></div>
+    <footer>
+      <button class="ib" id="card-prev" aria-label="Previous part" title="Previous part"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <span class="pager" id="card-pos">1 / 1</span>
+      <button class="ib" id="card-next" aria-label="Next part" title="Next part"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <span id="card-also"></span>
+    </footer>
+  </section>
+
+  <div id="cutbar" class="pl" hidden><em>Section</em><input type="range" id="cut" min="-1" max="1" step="0.01" value="0" aria-label="Cutaway position"></div>
+
+  <div id="tape"><i></i><span>All systems nominal</span></div>
+
+  <nav id="cmd">
+    <button data-tab="health"><span>Status</span><em id="badge" hidden></em></button>
+    <button data-tab="service"><span>Service</span></button>
+    <button data-tab="codes"><span>Codes</span></button>
+    <button data-tab="history"><span>Logbook</span></button>
+    <button data-tab="parts" class="partstab"><span>Parts</span><i class="minisheet" id="minisheet"></i><b id="pct">--%</b></button>
+    <button id="btn-scan" class="scan"><span>Scan</span></button>
+    <i id="cmd-ind" aria-hidden="true"></i>
+    <button data-tab="settings" class="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2.1 2.1M14.3 14.3l2.1 2.1M3.6 16.4l2.1-2.1M14.3 5.7l2.1-2.1"/></svg></button>
+  </nav>
+</div>
+
+<!-- side bay -->
+<aside id="bay" class="pl" hidden>
+  <header class="bay-head">
+    <b id="bay-title">Status</b>
+    <span id="zone-chip" hidden><em></em><button aria-label="Show all zones" title="Show all zones"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+    <button class="ib" id="bay-x" aria-label="Close" title="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+
+  <div class="pane" data-pane="health"><div id="health-list"></div></div>
+
+  <div class="pane" data-pane="service" hidden>
+    <h3>Schedule</h3>
+    <div id="sched"></div>
+    <h3>Log</h3>
+    <form id="log-form" class="row-form">
+      <input type="date" name="date" required>
+      <input type="number" name="miles" placeholder="Miles" inputmode="numeric">
+      <input type="text" name="task" placeholder="What was done" required>
+      <select name="covers"></select>
+      <button class="btn">Add to log</button>
+    </form>
+    <div id="log"></div>
+  </div>
+
+  <div class="pane" data-pane="codes" hidden>
+    <div class="row-btns">
+      <button id="dtc-read" class="btn">Read codes</button>
+      <button id="dtc-clear" class="btn ghost">Clear codes</button>
+    </div>
+    <p id="dtc-meta" class="muted"></p>
+    <div id="dtc-list"></div>
+  </div>
+
+  <div class="pane" data-pane="history" hidden><div id="hist"></div></div>
+
+  <div class="pane" data-pane="parts" hidden><div id="parts"></div></div>
+
+  <div class="pane" data-pane="settings" hidden>
+    <label class="field">Environment
+      <select id="set-env">
+        <option value="auto">Live weather &amp; time</option>
+        <option value="day">Clear day</option>
+        <option value="dusk">Dusk</option>
+        <option value="night">Night</option>
+        <option value="rain">Rain</option>
+        <option value="snow">Snow</option>
+        <option value="fog">Fog</option>
+        <option value="storm">Thunderstorm</option>
+      </select>
+    </label>
+    <label class="field">Graphics
+      <select id="set-q">
+        <option value="auto">Auto</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </label>
+    <label class="field">Odometer (miles)<input id="set-odo" type="number" inputmode="numeric"></label>
+    <label class="field">Stock tire size<input id="set-tire0" type="text" placeholder="225/75R16"></label>
+    <label class="field">Current tire size<input id="set-tire" type="text" placeholder="e.g. 245/75R16 or 30.5"></label>
+    <p id="tire-note" class="muted"></p>
+    <label class="check"><input id="set-camp" type="checkbox"> Camp mode: kayak on the roof, bike on the back</label>
+    <label class="check"><input id="set-spin" type="checkbox"> Slowly rotate the view when parked</label>
+    <label class="check"><input id="set-flip" type="checkbox"> Model faces the wrong way (flip)</label>
+    <div class="row-btns">
+      <button id="setup-open" class="btn">Vehicle setup</button>
+    </div>
+    <div class="row-btns">
+      <button id="exp" class="btn ghost">Copy backup</button>
+      <button id="imp" class="btn ghost">Restore backup</button>
+    </div>
+    <textarea id="backup" rows="3" placeholder="Paste a backup here, then Restore" hidden></textarea>
+    <h3>Adapter log</h3>
+    <pre id="adlog"></pre>
+    <p class="muted">Android Chrome 138+ with a Bluetooth ELM327 OBD-II adapter. Pair it in Android Bluetooth settings (PIN 1234 or 0000), then tap Link and pick it. <a href="?demo=1">Demo mode</a></p>
+  </div>
+</aside>
+
+<!-- catalog drawing viewer -->
+<section id="dwg" class="pl" hidden>
+  <header class="bay-head"><em id="dwg-fig">Fig</em><b id="dwg-title">Catalog</b><button class="ib" id="dwg-x" aria-label="Close" title="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+  <div class="dwg-body">
+    <div class="dwg-img" id="dwg-img"><img alt="Parts drawing"></div>
+    <div class="dwg-tab" id="dwg-tab"></div>
+  </div>
+</section>
+
+<script src="setup-kit.js?v=1"></script>
+<script type="module" src="boot.js?v=1"></script>
+</body>
+</html>

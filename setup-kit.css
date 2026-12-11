@@ -1,0 +1,38 @@
+/* 1333 SI setup kit v1. Apps theme it by setting these variables on :root. */
+:root {
+  --kit-bg: #ffffff;
+  --kit-text: #322036;
+  --kit-mute: #5a4a5e;
+  --kit-accent: #322036;
+  --kit-accent-text: #ffffff;
+  --kit-line: rgba(50, 32, 54, 0.18);
+  --kit-err: #b3261e;
+  --kit-font: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+}
+.sk-wrap { position: fixed; inset: 0; z-index: 10050; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.55); }
+.sk-wrap[hidden] { display: none; }
+.sk-box { width: min(500px, 100%); max-height: 100%; overflow: auto; padding: 18px 20px 20px; border-radius: 16px; background: var(--kit-bg); color: var(--kit-text); font: 15px/1.5 var(--kit-font); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); border: 1px solid var(--kit-line); }
+.sk-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.sk-title { flex: 1; margin: 0; font-size: 18px; letter-spacing: 0.01em; }
+.sk-count { font-size: 12px; color: var(--kit-mute); }
+.sk-x { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--kit-line); background: transparent; color: var(--kit-text); cursor: pointer; }
+.sk-x[hidden], .sk-btn[hidden], .sk-step[hidden] { display: none; }
+.sk-dots { display: flex; gap: 6px; margin: 0 0 14px; }
+.sk-dots i { flex: 1; height: 4px; border-radius: 4px; background: var(--kit-line); }
+.sk-dots i.on { background: var(--kit-accent); }
+.sk-q { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
+.sk-hint { margin: 4px 0 10px; font-size: 13px; color: var(--kit-mute); }
+.sk-field { margin-top: 12px; }
+.sk-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.sk-input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--kit-line); background: rgba(127, 127, 127, 0.06); color: var(--kit-text); font: 15px var(--kit-font); }
+textarea.sk-input { resize: vertical; }
+.sk-input:focus, .sk-btn:focus-visible, .sk-check input:focus-visible { outline: 2px solid var(--kit-accent); outline-offset: 2px; }
+.sk-check { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; font-size: 14px; }
+.sk-check input { width: 17px; height: 17px; margin: 0; accent-color: var(--kit-accent); }
+.sk-radios { border: 0; margin: 0; padding: 0; }
+.sk-err { min-height: 1.3em; margin: 10px 0 0; font-size: 13px; color: var(--kit-err); }
+.sk-nav { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.sk-gap { flex: 1; }
+.sk-btn { padding: 9px 16px; border-radius: 10px; font: 600 14px var(--kit-font); cursor: pointer; border: 1px solid var(--kit-line); }
+.sk-main { background: var(--kit-accent); color: var(--kit-accent-text); border-color: var(--kit-accent); }
+.sk-ghost { background: transparent; color: var(--kit-text); }

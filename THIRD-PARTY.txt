@@ -1,0 +1,8 @@
+Third-party parts of Vehicle Dash
+=================================
+
+three.js 0.185.1 (3D engine, loaded from unpkg.com). MIT License. https://threejs.org
+3D model: "Jeep Grand Cherokee (Mk2)(WJ) 1998" by Nieve5677 (https://sketchfab.com/iori308408), CC BY 4.0, https://sketchfab.com/3d-models/jeep-grand-cherokee-mk2wj-1998-fbf0dcfa1a5e415facb1357e2397b532. Modified: compressed, and repainted and lifted in the app. Used as a general SUV shape.
+VIN decoding: NHTSA vPIC. US Government work, public domain.
+Weather: Open-Meteo, data under CC BY 4.0 (https://open-meteo.com). Alerts: US National Weather Service, public domain.
+Fonts: Michroma and Saira Condensed via Google Fonts. SIL Open Font License 1.1.

@@ -1,0 +1,24 @@
+{
+  "name": "Vehicle Dash",
+  "short_name": "Dash",
+  "description": "Vehicle Dash is a dashboard for your car or truck: a 3D view that shows the health of each system, a service schedule that says what is due, a logbook of every repair, trouble codes in plain English, and live engine data and trip logs through a low-cost Bluetooth OBD-II adapter on Android.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2a2e2b",
+  "theme_color": "#2a2e2b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

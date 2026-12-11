@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start here | Vehicle Dash</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<style>
+  :root { --bg: #14121a; --panel: #1f1b28; --line: rgba(255, 255, 255, 0.14); --text: #ffffff; --dim: #d2cbe0; --acc: #c4a8e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 16px; background: var(--bg); color: var(--text); font: 16px/1.65 'Segoe UI', Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 0 64px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 22px 0 6px; color: var(--acc); }
+  p, li { color: var(--dim); }
+  b { color: var(--text); }
+  a { color: var(--acc); }
+  ol, ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .lead { font-size: 18px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 18px 0; }
+  code { font: 14px Consolas, 'Courier New', monospace; background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+  img { width: 72px; height: 72px; border-radius: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt="">
+  <h1>Vehicle Dash: start here</h1>
+  <p class="lead">Vehicle Dash is a dashboard for your car or truck: a 3D view that shows the health of each system, a service schedule that says what is due, a logbook of every repair, trouble codes in plain English, and live engine data and trip logs through a low-cost Bluetooth OBD-II adapter on Android. The first time you open it, it asks a few questions and sets itself up for you.</p>
+
+  <div class="box"><p><b>Your details never go into these files.</b> What you type in setup is saved in your own browser, on your own device. Nothing about you is stored online.</p></div>
+
+  <h2>1. Try it</h2>
+  <p>Open <b>index.html</b> from wherever your app is hosted, or use the copy we set up for you. You can change your answers later with the <b>Setup</b> button.</p>
+
+  <h2>2. Put it online for free</h2>
+  <p>A temporary address lets you use it from any device in a few minutes. Any one of these works:</p>
+  <h3>Netlify Drop (easiest)</h3>
+  <ol>
+    <li>Go to <a href="https://app.netlify.com/drop" rel="noopener">app.netlify.com/drop</a>.</li>
+    <li>Drag this whole folder onto the page.</li>
+    <li>You get an address like <code>something.netlify.app</code>. Create a free account to keep it.</li>
+  </ol>
+  <h3>Cloudflare Pages</h3>
+  <ol>
+    <li>Make a free account at <a href="https://pages.cloudflare.com" rel="noopener">pages.cloudflare.com</a>.</li>
+    <li>Create a project, choose <b>Direct upload</b>, and upload this folder.</li>
+    <li>You get an address like <code>yourname.pages.dev</code>.</li>
+  </ol>
+  <h3>Neocities</h3>
+  <ol>
+    <li>Make an account at <a href="https://neocities.org" rel="noopener">neocities.org</a>.</li>
+    <li>Upload the files in this folder, keeping any folders inside it as folders.</li>
+    <li>Your address is <code>yourname.neocities.org</code>.</li>
+  </ol>
+
+  <h2>3. Use your own web address</h2>
+  <ol>
+    <li>Buy a domain (your own address, like <code>yourname.com</code>) from a registrar such as Cloudflare, Namecheap or Porkbun. Most cost $10 to $15 a year.</li>
+    <li>In your host's settings, find <b>Domains</b> or <b>Custom domain</b> and add it.</li>
+    <li>Follow the host's instructions to point the domain at it. Usually that means copying one or two records into the registrar's DNS page.</li>
+    <li>The padlock (HTTPS) turns on by itself within a few minutes to a few hours.</li>
+  </ol>
+  <p>Stuck? This is part of your setup help. Contact us and we'll do it with you.</p>
+
+  <h2>Put it on your phone</h2>
+  <ul>
+    <li><b>Android:</b> open the app's address in Chrome, tap the menu (three dots), then <b>Install app</b> or <b>Add to Home screen</b>. Or ask us for the Android app.</li>
+    <li><b>iPhone:</b> open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+  </ul>
+
+  <h2>Where your information lives</h2>
+  <ul>
+    <li>Your setup and everything you add are saved <b>in this browser on this device</b>. Each phone or computer keeps its own copy.</li>
+    <li>Clearing your browser's site data erases it.</li>
+  </ul>
+  <h3>What the app talks to</h3>
+  <ul>
+    <li><b>NHTSA vPIC</b> (US Department of Transportation) decodes your VIN once. It receives the VIN, nothing else.</li>
+    <li><b>Open-Meteo</b> and the <b>National Weather Service</b> for weather and alerts where you are. They receive a rounded map position from your phone, nothing else.</li>
+    <li><b>unpkg.com</b> serves the three.js 3D engine, fixed to version 0.185.1.</li>
+    <li><b>Google Fonts</b> for the lettering (Michroma and Saira Condensed).</li>
+  </ul>
+  <p>There are no ads and no tracking.</p>
+
+  <h2>Getting help</h2>
+  <p>This is a free download and comes without support. Want it set up for you? Request setup at <a href="https://1333covenant.com/tdr/" rel="noopener">1333covenant.com/tdr</a>.</p>
+</main>
+</body>
+</html>
